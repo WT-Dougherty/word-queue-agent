@@ -1,8 +1,8 @@
 {
   "name": "word-queue-agent",
   "version": "0.0.1",
-  "description": "",
-  "author": "",
+  "description": "serverless agent that assesses the accuracy of user-supplied definitions of words",
+  "author": "Will Dougherty <doughertyw25@gmail.com>",
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
@@ -67,5 +67,7 @@
     ],
     "coverageDirectory": "../coverage",
     "testEnvironment": "node"
-  }
+  },
+  "main": "src/main.ts",
+  "repository": "git@github.com:WT-Dougherty/word-queue-agent.git"
 }
