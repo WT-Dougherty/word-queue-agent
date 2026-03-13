@@ -1,27 +1,29 @@
 import { Controller, Get, Post, HttpCode, Body } from '@nestjs/common';
 import { AppService } from './app.service';
-import { ResponseDto } from './dto/response.dto';
-import { RequestDto } from './dto/request.dto';
+import { AgentResponseDto } from './dto/agentResponse.dto';
+import { AgentRequestDto } from './dto/agentRequest.dto';
+import { WordRequestDto } from './dto/wordRequest.dto';
+import { WordResponseDto } from './dto/wordResponse.dto';
 
-@Controller('api/v1')
+@Controller()
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
-  @Get('coldstart')
+  @Get()
   @HttpCode(200)
   coldStart(): string {
     return this.appService.coldStart();
   }
 
-  @Get('key')
+  @Post('word')
   @HttpCode(200)
-  key(): string {
-    return this.appService.key();
+  async word(@Body() req: WordRequestDto): Promise<WordResponseDto> {
+    return this.appService.word(req);
   }
 
-  @Post('agent')
-  @HttpCode(200)
-  async agent(@Body() req: RequestDto): Promise<ResponseDto> {
-    return this.appService.agent(req);
-  }
+  // @Post('agent')
+  // @HttpCode(200)
+  // async agent(@Body() req: AgentRequestDto): Promise<AgentResponseDto> {
+  //   return this.appService.agent(req);
+  // }
 }

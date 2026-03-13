@@ -1,6 +1,6 @@
 import { IsNotEmpty, IsString } from 'class-validator';
 
-export class RequestDto {
+export class AgentRequestDto {
   @IsNotEmpty()
   @IsString()
   word: string;

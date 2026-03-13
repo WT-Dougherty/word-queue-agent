@@ -1,6 +1,8 @@
-import { Injectable } from '@nestjs/common';
-import { ResponseDto } from './dto/response.dto';
-import { RequestDto } from './dto/request.dto';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { AgentResponseDto } from './dto/agentResponse.dto';
+import { AgentRequestDto } from './dto/agentRequest.dto';
+import { WordRequestDto } from './dto/wordRequest.dto';
+import { WordResponseDto } from './dto/wordResponse.dto';
 import { Agent, tool, run } from '@openai/agents';
 import { z } from 'zod';
 import dotenv from 'dotenv';
@@ -11,12 +13,27 @@ export class AppService {
     return 'Application is running.';
   }
 
-  key(): string {
+  async word(req: WordRequestDto): Promise<WordResponseDto> {
     dotenv.config();
-    return process.env.DICTIONARY_API_KEY ?? 'API KEY NOT FOUND';
+    const key = process.env.DICTIONARY_API_KEY ?? 'API KEY NOT FOUND';
+    const res = await fetch(
+      `https://www.dictionaryapi.com/api/v3/references/collegiate/json/${req.word}?key=${key}`,
+    );
+
+    try {
+      const entries = await res.json();
+      const entry = entries[0];
+      return {
+        word: entry.hwi.hw.replace(/\*/g, ''),
+        partOfSpeech: entry.fl,
+        definition: entry.shortdef[0],
+      } as WordResponseDto;
+    } catch {
+      throw new NotFoundException('Word Not Found');
+    }
   }
 
-  async agent(req: RequestDto): Promise<ResponseDto> {
+  async agent(req: AgentRequestDto): Promise<AgentResponseDto> {
     dotenv.config();
 
     const Output = z.boolean();
